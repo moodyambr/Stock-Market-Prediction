@@ -1,0 +1,21 @@
+# Lokala inställningar och hemligheter
+.env
+.env.*
+!.env.example
+
+# Python-miljöer och cache
+.venv/
+.pixi/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Lokala filer från Jupyter och macOS
+.ipynb_checkpoints/
+.DS_Store
+
+# Lokalt hämtad data och äldre modellexporter
+/data/*.csv
+/notebooks/models/

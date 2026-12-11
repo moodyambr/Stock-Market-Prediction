@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock Market Prediction</title>
+  <link rel="stylesheet" href="/frontend/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/frontend/script.js" defer></script>
+</head>
+<body>
+<main>
+  <section>
+    <h1>Stock Market Prediction</h1>
+    <p>Prisprognos av aktie-marknadspriser med realtidsdata och maskininlärning.</p>
+  </section>
+
+  <section>
+    <h2>Sign In</h2>
+    <form id="loginForm">
+      <div class="fields">
+        <label>Username<input id="username" autocomplete="username" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+      </div>
+      <button>Sign In</button>
+      <button type="button" id="logout" class="secondary">Sign Out</button>
+    </form>
+    <p id="authStatus" role="status">Not signed in</p>
+  </section>
+
+  <section>
+    <h2>System Status</h2>
+    <p>Kontrollera API-tillgänglighet och modellinformation.</p>
+    <button id="health">Health Check</button>
+    <button id="modelInfo" class="secondary">Model Info</button>
+  </section>
+
+  <section>
+    <h2>Price Prediction</h2>
+    <p>Ange aktiedata eller använd värden i realtid från Yahoo Finance.</p>
+    <form id="predictForm">
+      <label>Stock
+        <select id="ticker">
+          <option value="AAPL">Apple (AAPL)</option>
+          <option value="AMZN">Amazon (AMZN)</option>
+          <option value="NVDA">Nvidia (NVDA)</option>
+          <option value="TSLA">Tesla (TSLA)</option>
+          <option value="MSFT">Microsoft (MSFT)</option>
+        </select>
+      </label>
+      <div class="fields" id="features"></div>
+      <button>Predict Price</button>
+      <button type="button" id="resetFeatures" class="secondary">Reset Values</button>
+    </form>
+    <div class="result" id="result-box">
+      <small>Predicted Closing Price</small>
+      <strong id="prediction">— USD</strong>
+    </div>
+  </section>
+
+  <section>
+    <h2>Compare Stocks</h2>
+    <p>Jämför aktierna med interaktiva diagram.</p>
+    <div class="compare-controls">
+      <label>Stock 1
+        <select id="compareTickerA">
+          <option value="AAPL">Apple (AAPL)</option>
+          <option value="AMZN">Amazon (AMZN)</option>
+          <option value="NVDA">Nvidia (NVDA)</option>
+          <option value="TSLA">Tesla (TSLA)</option>
+          <option value="MSFT">Microsoft (MSFT)</option>
+        </select>
+      </label>
+      <label>Stock 2
+        <select id="compareTickerB">
+          <option value="AMZN">Amazon (AMZN)</option>
+          <option value="AAPL">Apple (AAPL)</option>
+          <option value="NVDA">Nvidia (NVDA)</option>
+          <option value="TSLA">Tesla (TSLA)</option>
+          <option value="MSFT">Microsoft (MSFT)</option>
+        </select>
+      </label>
+    </div>
+    <button id="compareLoad">Load & Visualize</button>
+    <button type="button" id="clearHistory" class="secondary">Clear History</button>
+    <div id="chartsContainer" style="display: none;"></div>
+    <div id="historyContainer" style="display: none;">
+      <h3>Prediction History</h3>
+      <div id="history"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>API Response</h2>
+    <p id="requestStatus" role="status">No requests yet</p>
+    <pre id="response" aria-live="polite">{}</pre>
+  </section>
+</main>
+</body>
+</html>

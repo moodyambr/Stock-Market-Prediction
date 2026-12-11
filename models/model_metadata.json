@@ -1,0 +1,49 @@
+{
+    "model_name": "Linear Regression",
+    "problem_type": "regression",
+    "target": "Next trading day Adj Close",
+    "features": [
+        "Adj Close"
+    ],
+    "tickers": [
+        "AAPL",
+        "AMZN",
+        "NVDA",
+        "TSLA",
+        "MSFT"
+    ],
+    "metrics": {
+        "mae": 3.508521333965507,
+        "rmse": 5.732408194183225,
+        "r2": 0.9974941121907873,
+        "baseline_mae": 185.67723888533112,
+        "baseline_rmse": 217.66773445658427,
+        "baseline_r2": -2.6130628905345192
+    },
+    "cross_validation": [
+        {
+            "Model": "Linear Regression",
+            "CV_MAE": 0.3308069675590025,
+            "CV_RMSE": 0.6217985288600791,
+            "CV_R2": 0.9991646180643773
+        },
+        {
+            "Model": "Gradient Boosting",
+            "CV_MAE": 5.295218408555514,
+            "CV_RMSE": 10.152615511423072,
+            "CV_R2": 0.8233172679842905
+        },
+        {
+            "Model": "Random Forest",
+            "CV_MAE": 5.3060897921332755,
+            "CV_RMSE": 10.158842960961604,
+            "CV_R2": 0.8234618586866995
+        },
+        {
+            "Model": "Dummy Regressor",
+            "CV_MAE": 18.815826321863618,
+            "CV_RMSE": 24.606658988976065,
+            "CV_R2": -0.4906271233738124
+        }
+    ]
+}
